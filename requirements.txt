@@ -4,3 +4,6 @@ flask-cors
 requests
 pandas
 numpy
+yfinance
+gunicorn
+
