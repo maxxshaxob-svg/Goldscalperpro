@@ -1,0 +1,22 @@
+const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand();}
+const API_URL="";
+let tf=1,history=[];
+const $=id=>document.getElementById(id);
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));b.classList.add("active");tf=+b.dataset.tf;loadSignal();});
+function render(d){
+$("status").textContent=d.online?"ONLINE":"DEMO";
+$("price").textContent=d.price?Number(d.price).toFixed(2):"—";
+$("change").textContent=d.change??"—";$("signal").textContent=d.signal||"WAIT";
+$("trend").textContent=d.trend||"—";$("strength").textContent=d.strength!=null?d.strength+"%":"—";
+$("entry").textContent=d.entry??"—";$("sl").textContent=d.sl??"—";$("tp").textContent=d.tp??"—";
+$("ema9").textContent=d.ema9??"—";$("ema21").textContent=d.ema21??"—";$("rsi").textContent=d.rsi??"—";$("bb").textContent=d.bb??"—";
+const c=$("signalCard");c.className="signal "+(d.signal==="BUY"?"buy":d.signal==="SELL"?"sell":"neutral");
+if(d.signal==="BUY"||d.signal==="SELL"){history.unshift({signal:d.signal,time:new Date().toLocaleTimeString(),entry:d.entry});history=history.slice(0,10);}
+$("history").innerHTML=history.length?history.map(x=>`<div><b class="${x.signal==="BUY"?"buytxt":"selltxt"}">${x.signal}</b><span>${x.entry??""}</span><small>${x.time}</small></div>`).join(""):"<p>Hozircha signal yo‘q.</p>";
+}
+async function loadSignal(){
+if(!API_URL){render({online:false,signal:"WAIT",trend:"API ulanmagan"});return;}
+try{const r=await fetch(`${API_URL}/signal?timeframe=${tf}`);render(await r.json())}
+catch(e){render({online:false,signal:"WAIT",trend:"Ulanishda xato"});}
+}
+loadSignal();setInterval(loadSignal,15000);
