@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold Signal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header><div><h1>🟡 GOLD SIGNAL</h1><p>XAU/USD • M1 Scalping</p></div><span id="status">DEMO</span></header>
+<section class="price"><small>XAU/USD</small><strong id="price">—</strong><span id="change">—</span></section>
+<section class="signal neutral" id="signalCard">
+<div class="row"><span>Signal</span><b id="signal">WAIT</b></div>
+<div class="row"><span>Trend</span><b id="trend">—</b></div>
+<div class="row"><span>Strength</span><b id="strength">—</b></div>
+<div class="levels"><div><small>ENTRY</small><b id="entry">—</b></div><div><small>SL</small><b id="sl">—</b></div><div><small>TP</small><b id="tp">—</b></div></div>
+</section>
+<section class="panel"><h2>Timeframe</h2><div class="tabs">
+<button class="active" data-tf="1">M1</button><button data-tf="5">M5</button><button data-tf="15">M15</button><button data-tf="30">M30</button><button data-tf="60">H1</button>
+</div></section>
+<section class="panel"><h2>Indikatorlar</h2><div class="grid">
+<div><small>EMA 9</small><b id="ema9">—</b></div><div><small>EMA 21</small><b id="ema21">—</b></div><div><small>RSI</small><b id="rsi">—</b></div><div><small>BB</small><b id="bb">—</b></div>
+</div></section>
+<section class="panel"><h2>Signal tarixi</h2><div id="history"><p>Hozircha signal yo‘q.</p></div></section>
+<footer>Texnik signal. Moliyaviy maslahat emas.</footer>
+</div>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
